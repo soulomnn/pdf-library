@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Library</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="PDF Library">
+      <span class="brand-mark">P</span>
+      <span>PDF Library</span>
+    </a>
+    <nav class="nav">
+      <button class="nav-item active" data-category="Tous">
+        <span class="nav-icon">▦</span><span>Tous les fichiers</span>
+        <strong id="allCount">0</strong>
+      </button>
+      <div class="nav-label">COLLECTIONS</div>
+      <button class="nav-item" data-category="Cours"><span class="nav-icon">▰</span><span>Cours</span></button>
+      <button class="nav-item" data-category="Examens"><span class="nav-icon">◫</span><span>Examens</span></button>
+      <button class="nav-item" data-category="Rapports"><span class="nav-icon">▤</span><span>Rapports</span></button>
+      <button class="nav-item" data-category="General"><span class="nav-icon">□</span><span>General</span></button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Menu">☰</button>
+      <label class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Rechercher un document..." autocomplete="off">
+      </label>
+      <button class="upload-btn" id="uploadButton"><span>＋</span> Ajouter des PDF</button>
+    </header>
+
+    <section class="content">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">BIBLIOTHEQUE</p>
+          <h1 id="pageTitle">Tous les fichiers</h1>
+        </div>
+        <div class="view-actions" aria-label="Affichage">
+          <button class="view-btn active" data-view="grid" aria-label="Vue grille">▦</button>
+          <button class="view-btn" data-view="list" aria-label="Vue liste">☷</button>
+        </div>
+      </div>
+
+      <div id="documents" class="documents-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">PDF</div>
+        <h2>Aucun document</h2>
+        <p>Ajoutez votre premier PDF pour commencer.</p>
+        <button class="upload-btn" id="emptyUpload">Ajouter un PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+
+  <dialog id="uploadDialog">
+    <form id="uploadForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">NOUVEAU DOCUMENT</p>
+          <h2>Ajouter des PDF</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeDialog" aria-label="Fermer">×</button>
+      </div>
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <span class="drop-icon">↑</span>
+        <strong>Deposez vos fichiers ici</strong>
+        <small>ou cliquez pour parcourir — PDF jusqu'a 500 MB</small>
+      </label>
+      <label class="field">Collection
+        <select id="categorySelect" name="category">
+          <option value="General">General</option>
+          <option value="Cours">Cours</option>
+          <option value="Examens">Examens</option>
+          <option value="Rapports">Rapports</option>
+        </select>
+      </label>
+      <div id="selectedFiles" class="selected-files"></div>
+      <button type="submit" class="submit-btn" id="submitUpload" disabled>Ajouter les fichiers</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

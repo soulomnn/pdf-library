@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pdf-library
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/documents
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: pdf-data
+      mountPath: /var/data
+      sizeGB: 10
